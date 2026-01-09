@@ -1,0 +1,83 @@
+<link rel="stylesheet" href="styles.css">
+
+
+<div class="login-container">
+  <h1>💖 Perfect People 💖</h1>
+  <form id="loginForm">
+    <input type="email" placeholder="Email" required>
+    <label>
+      <input type="checkbox" required>
+      I am 18+
+    </label>
+    <button type="submit" class="heart-button">Login</button>
+    <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+  </form>
+</div>
+<script src="scripts.js"></script>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: url('your-background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  backdrop-filter: blur(8px);
+  background-color: rgba(255, 182, 193, 0.4); /* pink romantic overlay */
+  padding: 20px;
+  border-radius: 20px;
+}
+
+h1 {
+  font-family: 'Cursive', sans-serif;
+  color: #ff69b4;
+  text-shadow: 1px 1px 4px #000;
+}
+
+input[type="email"], input[type="password"], textarea {
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  width: 250px;
+}
+
+.heart-button {
+  position: relative;
+  padding: 10px 20px;
+  background-color: #ff69b4;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(50% 0%, 61% 15%, 75% 15%, 80% 25%, 80% 40%, 70% 55%, 50% 75%, 30% 55%, 20% 40%, 20% 25%, 25% 15%, 39% 15%);
+  transition: transform 0.2s;
+}
+
+.heart-button:hover {
+  transform: scale(1.1);
+}
+// Example: simple login simulation
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // prevent page refresh
+
+    const email = e.target.querySelector('input[type="email"]').value;
+    const isAdult = e.target.querySelector('input[type="checkbox"]').checked;
+
+    if (!isAdult) {
+        alert("You must confirm you are 18+ to use Perfect People.");
+        return;
+    }
+
+    // Fake login success
+    alert(`Welcome to Perfect People, ${email}!`);
+    // Here, you could redirect to the dashboard page:
+    // window.location.href = 'dashboard.html';
+});
